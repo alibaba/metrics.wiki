@@ -1,5 +1,3 @@
-Metrics-api快速接入指南
-===
 
 ## spring-boot应用
 
