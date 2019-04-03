@@ -11,7 +11,7 @@ Dubbo metrics的代码基于Dropwizard metrics衍生而来，基于的版本大�
 
 ### 基于Tag的命名规范
 
-如前文所描述，多维度Tag在动态埋点，数据聚合等方面相对于传统的metric命名方法具有天然的优势，这里举一个例子，要统计一个Dubbo服务DemoService调用次数和rt，假设这个服务叫做DemoService，那么按照传统骂命名方式，通常会命名为`dubbo.provider.DemoService.qps`和`dubbo.provider.DemoService.rt`，如果只有1个服务的话，这种方法并无太大的问题，但是如果一个微服务应用同时提供了多个Dubbo的Service，那么要聚合统计所有Service的qps和rt就比较困难了，由于metric数据具有天然的时间序列属性，因此数据非常适合存储到时间序列数据库当中，要统计所有的Dubbo服务的qps，那么就需要查找所有名称为dubbo.provider.*.qps的指标，然后对他们进行求和。由于涉及到模糊搜索，这对于绝大部分数据库的实现上都是比较费时的。如果要统计更加详细的Dubbo方法级别的qps和rt，那么实现上就会更加复杂了。
+如前文所描述，多维度Tag在动态埋点，数据聚合等方面相对于传统的metric命名方法具有天然的优势，这里举一个例子，要统计一个Dubbo服务DemoService调用次数和rt，假设这个服务叫做DemoService，那么按照传统的命名方式，通常会命名为`dubbo.provider.DemoService.qps`和`dubbo.provider.DemoService.rt`，如果只有1个服务的话，这种方法并无太大的问题，但是如果一个微服务应用同时提供了多个Dubbo的Service，那么要聚合统计所有Service的qps和rt就比较困难了，由于metric数据具有天然的时间序列属性，因此数据非常适合存储到时间序列数据库当中，要统计所有的Dubbo服务的qps，那么就需要查找所有名称为dubbo.provider.*.qps的指标，然后对他们进行求和。由于涉及到模糊搜索，这对于绝大部分数据库的实现上都是比较费时的。如果要统计更加详细的Dubbo方法级别的qps和rt，那么实现上就会更加复杂了。
 
 通过引入Tag的概念，可以很好的解决这个问题，我们将metrics分为两个部分，Key和Tag。
 
