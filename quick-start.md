@@ -11,7 +11,12 @@ TODO, 即将开源
 <dependency>
   <groupId>com.alibaba.middleware</groupId>
   <artifactId>metrics-core-api</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.6</version>
+</dependency>
+<dependency>
+  <groupId>com.alibaba.middleware</groupId>
+  <artifactId>metrics-core-impl</artifactId>
+  <version>2.0.6</version>
 </dependency>
 ```
 
